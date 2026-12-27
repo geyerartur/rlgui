@@ -54,3 +54,7 @@ dkms.conf
 
 build/
 dist/
+.vscode/
+.venv/
+
+**/__pycache__

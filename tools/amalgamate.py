@@ -111,12 +111,10 @@ class Amalgamator:
                     expanded_lines.append(line)
                     continue
 
-                # Preserve pragma once: it is meaningful for consumers of the generated header.
                 if PRAGMA_ONCE_RE.fullmatch(line):
                     expanded_lines.append(line)
                     continue
 
-                # Keep duplicates in distinct conditional branches so their original semantics survive.
                 system_include = SYSTEM_INCLUDE_RE.fullmatch(line)
                 if system_include is not None:
                     include_context = condition_context + tuple(
@@ -135,7 +133,6 @@ class Amalgamator:
                     continue
 
                 target = self.resolve_include(file_path, project_include.group("path"))
-                # Expand included dependencies at the include site, before the dependent's remainder.
                 replacement = self.expand(
                     target,
                     condition_context
@@ -245,11 +242,13 @@ def amalgamate_dual(
 ) -> None:
     print("[INFO] Amalgamating into separate header and source files")
 
-    # Keep the header and source as separate translation units. The source includes
-    # the generated public header, so original public headers are not expanded again.
+    # keep the header and source as separate translation units. The source includes
+    # the generated public header, so original public headers are not expanded agaim
     header_amalgamator = Amalgamator()
     generated_header = public_header(public_files, header_amalgamator)
 
+    # dach generated file must retain its own required system includes. a fresh
+    # deduplication set removes repeats within the source without relying on the header
     source_amalgamator = Amalgamator(excluded_files=set(public_files))
     internal_content = section_content(source_amalgamator, internal_files)
     source_sections = implementation_sections(
