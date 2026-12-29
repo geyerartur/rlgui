@@ -1,9 +1,9 @@
 #ifndef RLGUI_H
 #define RLGUI_H
 
-typedef struct UIContext UIContext;
+typedef struct RLGuiContext RLGuiContext;
 
-UIContext* rlgui_create(void);
-void rlgui_destroy(UIContext* context);
+RLGuiContext *rlgui_create(void);
+void rlgui_destroy(RLGuiContext *context);
 
 #endif /* RLGUI_H */

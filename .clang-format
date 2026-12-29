@@ -46,4 +46,3 @@ AlignTrailingComments: true
 ReflowComments: true
 MaxEmptyLinesToKeep: 1
 FixNamespaceComments: false
-InsertFinalNewline: true
