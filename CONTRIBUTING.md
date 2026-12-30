@@ -1,7 +1,7 @@
 
 # Contributing
 
-Thank you for your interest in contributing to moot!
+Thank you for your interest in contributing to rlgui!
 
 ## Development setup
 
@@ -16,8 +16,8 @@ Requirements:
 Clone the repository:
 
 ```bash
-git clone https://github.com/geyerartur/moot.git
-cd moot
+git clone https://github.com/geyerartur/rlgui.git
+cd rlgui
 ```
 
 Configure and build:

@@ -4,7 +4,7 @@ A lightweight C11 game UI library with a simple, extensible widget system.
 
 ## Overview
 
-moot is a game-oriented UI library designed to provide reusable interface
+rlgui is a game-oriented UI library designed to provide reusable interface
 components, built for use with [raylib](https://www.raylib.com/)
 
 The library currently targets raylib as its first rendering backend.
@@ -27,8 +27,8 @@ The library currently targets raylib as its first rendering backend.
 ## Building
 
 ```bash
-git clone https://github.com/geyerartur/moot.git
-cd moot
+git clone https://github.com/geyerartur/rlgui.git
+cd rlgui
 
 cmake -S . -B build
 cmake --build build
