@@ -1,0 +1,38 @@
+
+Checks: >
+  -*,
+  clang-diagnostic-*,
+  -clang-diagnostic-unused-command-line-argument,
+  clang-analyzer-*,
+  -clang-analyzer-cplusplus*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-macro-parentheses,
+  -bugprone-reserved-identifier,
+  -bugprone-narrowing-conversions,
+  cert-*,
+  -cert-dcl*,
+  -cert-err34-c,
+  -cert-msc24-c,
+  -cert-msc33-c,
+  portability-*,
+  -portability-simd-intrinsics,
+  performance-no-int-to-ptr,
+  readability-identifier-length,
+  -readability-*
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(include|src)/'
+ExcludeHeaderFilterRegex: '(^|/)third_party/|(^|/)external/|(^|/)vendor/|(^|/)build/'
+SystemHeaders: false
+FormatStyle: file
+
+CheckOptions:
+  - key: readability-identifier-length.MinimumVariableNameLength
+    value: '2'
+  - key: readability-identifier-length.MinimumParameterNameLength
+    value: '1'
+  - key: readability-identifier-length.IgnoredLoopCounterNames
+    value: '^[ijkn]$'
+  - key: readability-identifier-length.IgnoredParameterNames
+    value: '^(argc|argv|ctx|err|len|ptr|rc|fd)$'

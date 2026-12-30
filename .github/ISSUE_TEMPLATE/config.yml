@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or General Help
+    url: https://github.com
+    about: Ask usage questions and discuss ideas with the community instead of opening an issue.
+  - name: Documentation & Examples
+    url: https://github.com
+    about: Check existing code examples and setup guides before reporting a problem.
+  - name: Report a Security Vulnerability
+    url: https://github.com
+    about: Please report security vulnerabilities privately rather than in a public issue.

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://lefthook.dev/schema.json
+
+min_version: 1.10.0
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: npx --no -- commitlint --edit {1}
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: clang-format
+      glob:
+        - "*.c"
+        - "*.h"
+      exclude:
+        - "third_party/**"
+        - "vendor/**"
+        - "external/**"
+        - "build/**"
+      run: clang-format -i --style=file {staged_files}
+      stage_fixed: true
+
+    - name: clang-tidy
+      glob:
+        - "*.c"
+        - "*.h"
+      exclude:
+        - "third_party/**"
+        - "vendor/**"
+        - "external/**"
+        - "build/**"
+        - "dist/**"
+      skip:
+        - merge
+        - rebase
+      run: |
+        if [ -f build/compile_commands.json ]; then
+          clang-tidy -p build {staged_files}
+        fi
+
+    - name: trailing-whitespace
+      exclude:
+        - "third_party/**"
+        - "vendor/**"
+        - "external/**"
+        - "build/**"
+      run: git diff --cached --check
+
+pre-push:
+  jobs:
+    - name: format-check
+      glob:
+        - "*.c"
+        - "*.h"
+      exclude:
+        - "third_party/**"
+        - "vendor/**"
+        - "external/**"
+        - "build/**"
+      run: clang-format --dry-run --Werror --style=file {push_files}

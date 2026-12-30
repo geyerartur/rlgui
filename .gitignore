@@ -50,3 +50,11 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+
+build/
+dist/
+.vscode/
+.venv/
+
+**/__pycache__

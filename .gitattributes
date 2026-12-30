@@ -1,2 +1,43 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+
+*.c text eol=lf diff=cpp
+*.h text eol=lf diff=cpp
+*.cmake text eol=lf
+CMakeLists.txt text eol=lf
+Makefile text eol=lf
+*.mk text eol=lf
+*.sh text eol=lf
+
+
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+.clang-format text eol=lf
+.clang-tidy text eol=lf
+.clangd text eol=lf
+.editorconfig text eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.o binary
+*.obj binary
+*.a binary
+*.lib binary
+*.so binary
+*.dylib binary
+*.dll binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+
+third_party/** linguist-vendored
+vendor/** linguist-vendored
+external/** linguist-vendored
+build/** -diff linguist-generated
