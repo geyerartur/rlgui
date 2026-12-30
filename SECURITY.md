@@ -14,17 +14,9 @@ Security updates are provided for the latest stable release.
 
 ## Reporting a Vulnerability
 
-Please do not report security vulnerabilities through public GitHub issues.
+Please report potential security vulnerabilities privately. Do not report them through public issues.
 
-Instead, use GitHub's private vulnerability reporting feature if enabled,
-or contact the project maintainer privately.
+Preferred: use Report a vulnerability on the repository’s Security tab.
+Fallback: email contact@geyeratur.com
 
-Include:
-
-- A description of the vulnerability.
-- Steps to reproduce it.
-- Potential impact.
-- Any suggested mitigations.
-
-Please allow reasonable time for investigation and remediation before
-publicly disclosing a vulnerability.
+Include the affected version or commit, impact, and steps to reproduce. Please allow time for investigation and a coordinated fix before public disclosure.
