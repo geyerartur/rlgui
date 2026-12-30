@@ -1,5 +1,6 @@
 #define RLGUI_IMPLEMENTATION
 #include <rlgui.h>
+#include <stddef.h>
 
 int main(void) {
     RLGuiContext *context = rlgui_create();
