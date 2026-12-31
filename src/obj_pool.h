@@ -1,9 +1,9 @@
 #ifndef OBJ_POOL_H
 #define OBJ_POOL_H
 
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stddef.h>
 
 typedef struct PoolNode {
     struct PoolNode *next;
@@ -22,7 +22,8 @@ typedef struct {
 
 static size_t align_size(size_t size) {
     size_t align = sizeof(void *);
-    if (size < sizeof(PoolNode)) size = sizeof(PoolNode);
+    if (size < sizeof(PoolNode))
+        size = sizeof(PoolNode);
     return (size + align - 1) & ~(align - 1);
 }
 
@@ -31,7 +32,8 @@ static int pool_expand(DynamicPool *pool) {
     size_t total_bytes = header_size + (pool->obj_size * pool->block_capacity);
 
     PoolBlock *block = (PoolBlock *)malloc(total_bytes);
-    if (!block) return 0;
+    if (!block)
+        return 0;
 
     block->next = pool->blocks;
     pool->blocks = block;
@@ -55,7 +57,8 @@ static void pool_init(DynamicPool *pool, size_t obj_size, size_t block_capacity)
 
 static void *pool_acquire(DynamicPool *pool) {
     if (!pool->free_list) {
-        if (!pool_expand(pool)) return NULL;
+        if (!pool_expand(pool))
+            return NULL;
     }
     PoolNode *node = pool->free_list;
     pool->free_list = node->next;
@@ -63,7 +66,8 @@ static void *pool_acquire(DynamicPool *pool) {
 }
 
 static void pool_release(DynamicPool *pool, void *ptr) {
-    if (!ptr) return;
+    if (!ptr)
+        return;
     PoolNode *node = (PoolNode *)ptr;
     node->next = pool->free_list;
     pool->free_list = node;
@@ -79,6 +83,5 @@ static void pool_destroy(DynamicPool *pool) {
     pool->blocks = NULL;
     pool->free_list = NULL;
 }
-
 
 #endif /* OBJ_POOL_H */
