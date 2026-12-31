@@ -1,11 +1,12 @@
 #ifndef RLGUI_INTERNAL_H
 #define RLGUI_INTERNAL_H
 
-#include <stdint.h>
-#include <stddef.h>
-#include <stdbool.h>
-#include "rlgui/rlgui.h"
 #include "obj_pool.h"
+#include "rlgui/rlgui.h"
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
 
 typedef enum {
     RLGUI_WIDGET_PANEL = 1,
