@@ -85,3 +85,8 @@ include(CTest)
 if(BUILD_TESTING)
     add_subdirectory(test)
 endif()
+
+option(RLGUI_BUILD_EXAMPLES "Build rlgui examples" OFF)
+if(RLGUI_BUILD_EXAMPLES)
+    add_subdirectory(examples)
+endif()
