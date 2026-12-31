@@ -1,133 +1,76 @@
 #ifndef RLGUI_INTERNAL_H
 #define RLGUI_INTERNAL_H
 
-#include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
-
-typedef struct {
-    float x;
-    float y;
-    float width;
-    float height;
-} UiRect;
-
-typedef struct {
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
-    uint8_t a;
-} UiColor;
-
-typedef struct {
-    float x;
-    float y;
-} UiVec2;
-
-typedef struct {
-    uint32_t index;
-    uint32_t generation;
-} UiScreenId;
-
-typedef struct {
-    uint32_t index;
-    uint32_t generation;
-} UiWidgetId;
+#include <stddef.h>
+#include <stdbool.h>
+#include "rlgui/rlgui.h"
+#include "obj_pool.h"
 
 typedef enum {
-    WIDGET_PANEL,
-    WIDGET_BUTTON,
-    WIDGET_LABEL,
-    WIDGET_CHECKBOX,
-    WIDGET_SLIDER,
-    WIDGET_TEXT_INPUT
-} WidgetType;
+    RLGUI_WIDGET_PANEL = 1,
+    RLGUI_WIDGET_LABEL = 2,
+    RLGUI_WIDGET_SLIDER = 3
+} RLGuiWidgetKind;
 
-typedef struct Widget {
-    WidgetType type;
+typedef struct {
+    RLGuiVector2 position;
+    RLGuiVector2 size;
 
-    UiWidgetId id;
-    UiWidgetId parent;
+    RLGuiColor background_color;
+} RLGuiPanel;
 
-    UiRect bounds;
+typedef struct {
+    const char *text;
+    RLGuiColor text_color;
+    int font_size;
+} RLGuiLabel;
+
+typedef struct {
+    const char *text;
+    bool hovered;
+    bool pressed;
+    void (*on_click)(void *userdata);
+    void *userdata;
+} RLGuiButton;
+
+typedef struct {
+    RLGuiWidgetKind kind;
+
+    RLGuiId id;
+    RLGuiId parent;
+    RLGuiId first_child;
+    RLGuiId last_child;
+    RLGuiId next_sibling;
+    RLGuiId prev_sibling;
+
+    RLGuiVector2 position;
+    RLGuiVector2 size;
 
     bool visible;
     bool enabled;
 
     union {
-        struct {
-            UiColor background;
-            float border_radius;
-        } panel;
-
-        struct {
-            const char *text;
-            UiColor background;
-            UiColor text_color;
-            void (*on_click)(UiWidgetId);
-        } button;
-
-        struct {
-            const char *text;
-            UiColor text_color;
-            int font_size;
-        } label;
-
-        struct {
-            const char *text;
-            bool checked;
-        } checkbox;
-
-        struct {
-            float value;
-            float min;
-            float max;
-        } slider;
-
-        struct {
-            char *text;
-            size_t capacity;
-            size_t length;
-        } text_input;
+        RLGuiPanel panel;
+        RLGuiLabel label;
+        RLGuiButton button;
     } data;
-} Widget;
+} RLGuiWidget;
 
 typedef struct {
-    Widget widget;
-    uint32_t generation;
-    bool alive;
-} WidgetSlot;
+    RLGuiId id;
+    RLGuiId root_widget_id;
+} RLGuiScreen;
 
-typedef struct {
-    UiScreenId id;
-
-    UiWidgetId root;
-
-    UiWidgetId *widgets;
+struct RlGui {
+    RLGuiId active_screen;
+    RLGuiScreen *screens;
+    size_t screen_count;
+    size_t screen_capacity;
+    DynamicPool widget_pool;
+    RLGuiWidget **widgets;
     size_t widget_count;
     size_t widget_capacity;
-
-    bool visible;
-    bool enabled;
-
-    bool layout_dirty;
-} Screen;
-
-typedef struct {
-    Screen screen;
-    uint32_t generation;
-    bool alive;
-} UiScreenSlot;
-
-typedef struct {
-    UiScreenSlot *slots;
-    size_t count;
-    size_t capacity;
-} UiScreenPool;
-
-typedef struct RLGuiContext {
-    UiScreenPool screens;
-    UiScreenId active_screen;
-} RLGuiContext;
+};
 
 #endif

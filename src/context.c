@@ -1,29 +1,32 @@
+#include <stdlib.h>
 #include "internal.h"
 
-#include <stdlib.h>
 
-RLGuiContext *rlgui_create(void) {
-    RLGuiContext *ctx = calloc(1, sizeof(*ctx));
-    if (ctx == NULL) {
+
+RlGui *rlgui_create(void) {
+    RlGui *gui = calloc(1, sizeof(*gui));
+    if (gui == NULL) {
         return NULL;
     }
 
-    ctx->active_screen.index = UINT32_MAX;
+    gui->active_screen = (RLGuiId){
+        .kind = RLGUI_ID_SCREEN,
+        .index = RLGUI_INVALID_INDEX,
+        .generation = 0
+    };
 
-    return ctx;
+    pool_init(&gui->widget_pool, sizeof(RLGuiWidget), 64);
+
+    return gui;
 }
 
-void rlgui_destroy(RLGuiContext *ctx) {
-    if (ctx == NULL) {
+void rlgui_destroy(RlGui *gui) {
+    if (gui == NULL) {
         return;
     }
 
-    if (ctx->screens.slots != NULL) {
-        for (size_t i = 0; i < ctx->screens.count; ++i) {
-            free(ctx->screens.slots[i].screen.widgets);
-        }
-    }
-
-    free(ctx->screens.slots);
-    free(ctx);
+    pool_destroy(&gui->widget_pool);
+    free(gui->widgets);
+    free(gui->screens);
+    free(gui);
 }
