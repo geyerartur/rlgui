@@ -34,6 +34,13 @@ cmake -S . -B build
 cmake --build build
 ```
 
+To build the raylib example, install raylib and enable examples:
+
+```bash
+cmake -S . -B build -DRLGUI_BUILD_EXAMPLES=ON
+cmake --build build --target <example_name>
+```
+
 ## Usage
 
 Documentation and usage examples will be added as the API stabilizes.

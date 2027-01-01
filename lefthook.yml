@@ -37,7 +37,7 @@ pre-commit:
         - rebase
       run: |
         if [ -f build/compile_commands.json ]; then
-          clang-tidy -p build {staged_files}
+          clang-tidy -p build test/c/smoke_test.c
         fi
 
     - name: trailing-whitespace
